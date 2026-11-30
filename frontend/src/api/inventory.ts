@@ -1,0 +1,6 @@
+import { requestData, idempotencyHeaders } from './http'
+import type { CampusId, Inventory, InventorySearchItem, InventoryStatus, ListResult } from '@/types/api'
+export const searchInventory = (params: { book_id?: string; q?: string; campus_id?: CampusId; page?: number; page_size?: number }) => requestData<ListResult<InventorySearchItem>>({ method: 'GET', url: '/inventory/search', params })
+export const getCampusInventory = (campus: CampusId, params: { book_id?: string; status?: InventoryStatus; page?: number; page_size?: number }) => requestData<ListResult<Inventory>>({ method: 'GET', url: `/campuses/${campus}/inventory`, params })
+export const addCopy = (campus: CampusId, data: { book_id: string; barcode: string; shelf_location?: string; status?: 'AVAILABLE' | 'MAINTENANCE' }) => requestData<{ inventory: Inventory }>({ method: 'POST', url: `/campuses/${campus}/inventory`, data, headers: idempotencyHeaders() })
+export const editCopy = (campus: CampusId, copy: string, data: { shelf_location?: string; status?: 'MAINTENANCE' | 'LOST' | 'AVAILABLE'; version: number }) => requestData<{ inventory: Inventory }>({ method: 'PATCH', url: `/campuses/${campus}/inventory/${copy}`, data, headers: idempotencyHeaders() })
