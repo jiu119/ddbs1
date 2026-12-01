@@ -2,8 +2,8 @@ import axios, { type AxiosRequestConfig } from 'axios'
 import type { ApiEnvelope, ApiErrorBody } from '@/types/api'
 export const TOKEN_KEY = 'ddbs_access_token'
 export const http = axios.create({ baseURL: '/api/v1', timeout: 15000, headers: { 'Content-Type': 'application/json' } })
-http.interceptors.request.use(config => { const token = localStorage.getItem(TOKEN_KEY); if (token) config.headers.Authorization = `Bearer ${token}`; return config })
-http.interceptors.response.use(r => r, error => { if (error.response?.status === 401) { localStorage.removeItem(TOKEN_KEY); if (location.pathname !== '/login') location.href = '/login' }; return Promise.reject(error) })
+http.interceptors.request.use(config => { const token = sessionStorage.getItem(TOKEN_KEY); if (token) config.headers.Authorization = `Bearer ${token}`; return config })
+http.interceptors.response.use(r => r, error => { if (error.response?.status === 401) { sessionStorage.removeItem(TOKEN_KEY); if (location.pathname !== '/login') location.href = '/login' }; return Promise.reject(error) })
 export async function requestData<T>(config: AxiosRequestConfig): Promise<T> { const r = await http.request<ApiEnvelope<T>>(config); return r.data.data }
 export const idempotencyHeaders = () => ({ 'Idempotency-Key': crypto.randomUUID() })
 export function apiErrorMessage(error: unknown): string {
