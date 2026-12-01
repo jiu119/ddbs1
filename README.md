@@ -49,7 +49,7 @@ ddbs/
 │   ├── main.py                  # FastAPI 入口
 │   ├── requirements.txt
 │   └── start.ps1
-├── frontend/
+├── ddbs1-frontend/
 │   └── src/
 │       ├── api/                 # API 请求封装
 │       ├── components/          # 公共与业务组件
@@ -179,7 +179,7 @@ Pop-Location
 ### 前端
 
 ```powershell
-cd frontend
+cd ddbs1-frontend
 npm install
 npm run dev
 ```
